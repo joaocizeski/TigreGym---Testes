@@ -181,6 +181,13 @@ export default function Alunos() {
                           Editar
                         </Link>
 
+                        <Link
+                          href={"/aluno/" + aluno.id + "/treinos"}
+                          className="text-blue-400 hover:text-blue-300"
+                        >
+                          Treinos
+                        </Link>
+
                         <button
                           onClick={() => handleDeletarAluno(aluno)}
                           className="text-red-500 hover:text-red-400"

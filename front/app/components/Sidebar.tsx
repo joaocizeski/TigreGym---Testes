@@ -37,6 +37,14 @@ function Icone({ tipo }: { tipo: string }) {
     );
   }
 
+  if (tipo === "treinos") {
+    return (
+      <svg className={classe} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M3 9v6M6 7v10M9 10v4M15 10v4M18 7v10M21 9v6M9 12h6" />
+      </svg>
+    );
+  }
+
   if (tipo === "matriculas") {
     return (
       <svg className={classe} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -63,6 +71,7 @@ export default function Sidebar() {
     { nome: "Alunos", href: "/aluno", icone: "alunos" },
     { nome: "Matrículas", href: "/matricula", icone: "matriculas" },
     { nome: "Planos", href: "/plano", icone: "planos" },
+    { nome: "Treinos", href: "/treino", icone: "treinos" },
   ];
 
   return (
