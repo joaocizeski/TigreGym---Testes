@@ -13,13 +13,15 @@ import com.example.tigregym.domain.repository.EmpresaRepository;
 import com.example.tigregym.domain.repository.MatriculaRepository;
 import com.example.tigregym.domain.repository.PlanoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import com.example.tigregym.application.interfaces.IMatriculaService;
+import com.example.tigregym.application.interfaces.IUsuarioService;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
-public class MatriculaService {
+public class MatriculaService implements IMatriculaService {
 
     @Autowired
     private MatriculaRepository matriculaRepository;
@@ -31,7 +33,7 @@ public class MatriculaService {
     private PlanoRepository planoRepository;
 
     @Autowired
-    private UsuarioService usuarioService;
+    private IUsuarioService usuarioService;
 
     @Autowired
     private EmpresaRepository empresaRepository;

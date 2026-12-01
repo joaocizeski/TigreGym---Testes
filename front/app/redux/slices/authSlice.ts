@@ -13,6 +13,7 @@ const authSlice = createSlice({
   reducers: {
     setToken: (state, action: PayloadAction<string>) => {
       state.token = action.payload;
+      state.usuario = null;
     },
 
     login: (

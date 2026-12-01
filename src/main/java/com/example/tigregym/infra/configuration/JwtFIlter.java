@@ -1,6 +1,6 @@
 package com.example.tigregym.infra.configuration;
 
-import com.example.tigregym.application.services.TokenService;
+import com.example.tigregym.application.interfaces.ITokenService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,7 +17,7 @@ import java.io.IOException;
 public class JwtFIlter extends OncePerRequestFilter {
 
     @Autowired
-    private TokenService tokenService;
+    private ITokenService tokenService;
 
     @Override
     protected void doFilterInternal(
@@ -71,10 +71,8 @@ public class JwtFIlter extends OncePerRequestFilter {
             }
 
         } else {
+            // Sem token, deixa o Spring Security decidir se o acesso é permitido
             SecurityContextHolder.clearContext();
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.getWriter().println("Token inválido");
-            return;
         }
 
         filterChain.doFilter(request, response);

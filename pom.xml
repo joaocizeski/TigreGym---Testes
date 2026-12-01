@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.senac.br</groupId>
-    <artifactId>pharma</artifactId>
+    <artifactId>tigregym</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>pharma</name>
-    <description>pharma</description>
+    <name>tigregym</name>
+    <description>tigregym</description>
     <url/>
     <licenses>
         <license/>
@@ -27,7 +27,7 @@
         <url/>
     </scm>
     <properties>
-        <java.version>17</java.version>
+        <java.version>21</java.version>
     </properties>
     <dependencies>
         <dependency>
@@ -62,7 +62,7 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>2.1.0</version>
+            <version>3.2.0</version>
         </dependency>
 
         <dependency>

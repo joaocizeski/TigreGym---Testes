@@ -1,26 +1,37 @@
 'use client';
 
 import { useRouter } from "next/navigation";
+import { useRef } from "react";
 import { useDispatch } from "react-redux";
 import { loginBack } from "../services/authService";
 import { buscarUsuarioLogado } from "../services/usuarioService";
 import { login, logout, setToken } from "../redux/slices/authSlice";
+import { store } from "../redux/store";
 
 export default function Login(){
   const router = useRouter();
   const dispatch = useDispatch();
+  const tentativaLogin = useRef(0);
 
   const handleLogin = async(formData:FormData) =>{
+      const tentativaAtual = ++tentativaLogin.current;
       try {
           const emailTela = formData.get("email")?.toString() ?? "";
           const senhaTela = formData.get("senha")?.toString() ?? "";
 
           var loginResposta = await loginBack(emailTela,senhaTela);
 
+          // Se outra tentativa de login comecou, esta resposta nao deve substituir a sessao atual.
+          if (tentativaAtual !== tentativaLogin.current) return;
+
           if(loginResposta != null){
               dispatch(setToken(loginResposta.token));
 
               var usuarioLogado = await buscarUsuarioLogado();
+
+              // A resposta pode chegar depois de outra conta ter assumido a sessao.
+              if (tentativaAtual !== tentativaLogin.current ||
+                  store.getState().auth.token !== loginResposta.token) return;
 
               dispatch(login(
               {
@@ -34,6 +45,7 @@ export default function Login(){
               alert("Login ou senha Invalido!")
           }
       } catch (error) {
+          if (tentativaAtual !== tentativaLogin.current) return;
           dispatch(logout());
           alert("Login ou senha Invalido!")
       }

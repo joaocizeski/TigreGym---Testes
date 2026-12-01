@@ -4,7 +4,7 @@ import { atualizarStatusAluno, buscarListaAlunos, deletarAluno } from "@/app/ser
 import Link from "next/link";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "../../redux/store";
+import { RootState, store } from "../../redux/store";
 import { setAlunos } from "../../redux/slices/alunosSlice";
 import { Aluno } from "../../types/aluno";
 
@@ -19,12 +19,23 @@ export default function Alunos() {
 
   // Busca no backend a lista de alunos
   const carregarDados = async () => {
+    const tokenDaConsulta = store.getState().auth.token;
+
     try {
       const dados = await buscarListaAlunos();
 
-      // Guarda a lista de alunos no Redux
+      // Uma consulta antiga nao pode colocar alunos de outra sessao na lista global.
+      const sessaoAtual = store.getState().auth;
+      if (!sessaoAtual.usuario || sessaoAtual.token !== tokenDaConsulta) {
+        return;
+      }
+
       dispatch(setAlunos(dados));
     } catch (error) {
+      if (store.getState().auth.token !== tokenDaConsulta) {
+        return;
+      }
+
       console.log(error);
       alert("Erro ao carregar dados!");
     }

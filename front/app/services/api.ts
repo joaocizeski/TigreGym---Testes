@@ -24,7 +24,14 @@ api.interceptors.request.use(
 api.interceptors.response.use(
     (response) => response,
     (error) => {
-        if(error.response?.status === 401){
+        const cabecalho = error.config?.headers;
+        const tokenDaRequisicao = cabecalho?.get?.("Authorization") ??
+            cabecalho?.Authorization ?? cabecalho?.authorization;
+        const tokenAtual = store.getState().auth.token;
+
+        // Uma resposta 401 atrasada da sessao anterior nao pode deslogar o novo usuario.
+        if(error.response?.status === 401 && tokenAtual &&
+           tokenDaRequisicao === `Bearer ${tokenAtual}`){
             store.dispatch(limparAlunos());
             store.dispatch(logout());
         }
